@@ -11,6 +11,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.pruebaapirest.ui.screens.PostScreen
 import com.example.pruebaapirest.ui.theme.PruebaApiRestTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,12 +21,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             PruebaApiRestTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+
+                val postViewModel: com.example.pruebaapirest.viewmodel.PostViewModel = viewModel()
+                PostScreen(viewModel = postViewModel)
             }
         }
     }
